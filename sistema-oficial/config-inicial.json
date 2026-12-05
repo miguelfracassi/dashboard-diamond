@@ -1,0 +1,112 @@
+{
+  "modules": {
+    "logs": true,
+    "tickets": true,
+    "moderacao": true,
+    "boasvindas": true
+  },
+  "bot": {
+    "presence": { "type": "watching", "text": "Diamond Studios" }
+  },
+  "welcome": {
+    "enabled": false,
+    "channel_id": "COLE_O_ID_DO_CANAL",
+    "message": {
+      "format": "embed",
+      "title": "Bem-vindo(a) ao {server}!",
+      "description": "{user}, você é o membro nº {members}.",
+      "footer": "{server}",
+      "no_color": true
+    }
+  },
+  "attendance": {
+    "panel": {
+      "format": "embed",
+      "title": "Central de Atendimento",
+      "description": "Selecione uma categoria abaixo para abrir um ticket.",
+      "no_color": true
+    },
+    "select": {
+      "placeholder": "Selecione uma categoria…",
+      "categories": [
+        {
+          "id": "suporte",
+          "name": "Suporte",
+          "description": "Dúvidas e ajuda geral",
+          "channel_name": "suporte-{quem-abriu}",
+          "category_id": "COLE_O_ID_DA_CATEGORIA",
+          "role_id": "COLE_O_ID_DO_CARGO"
+        },
+        {
+          "id": "denuncia",
+          "name": "Denúncia",
+          "description": "Reportar um problema ou membro",
+          "channel_name": "denuncia-{quem-abriu}",
+          "category_id": "COLE_O_ID_DA_CATEGORIA",
+          "role_id": "COLE_O_ID_DO_CARGO"
+        }
+      ]
+    },
+    "ticket": {
+      "role_id": "COLE_O_ID_DO_CARGO",
+      "error_508": "Você não tem permissão para usar este botão. (Erro 508)",
+      "done_label": "Atendido por: {atendente}",
+      "message": {
+        "format": "embed",
+        "title": "Ticket #{id-do-ticket}",
+        "description": "{quem-abriu}, descreva sua solicitação.\n\n**Categoria:** {categoria}\n**Motivo:** {motivo}\n**Atendente:** {atendente-que-atendeu}",
+        "footer": "{servidor} • {data-e-hora}",
+        "no_color": true,
+        "buttons": [
+          { "id": "atender", "label": "Atender", "style": "suc", "action": "atender", "enabled": true, "role_id": "COLE_O_ID_DO_CARGO" },
+          { "id": "fechar", "label": "Fechar Ticket", "style": "dan", "action": "fechar", "enabled": true }
+        ]
+      }
+    }
+  },
+  "shop": {
+    "panel": {
+      "format": "embed",
+      "title": "Loja",
+      "description": "Selecione um produto abaixo para iniciar sua compra.",
+      "no_color": true
+    },
+    "products": [
+      {
+        "id": "produto-exemplo",
+        "name": "Produto de exemplo",
+        "category": "Geral",
+        "currency": "rs",
+        "prices": [
+          { "type": "uma_vez", "value": "10,00" }
+        ]
+      }
+    ],
+    "payments": [
+      {
+        "type": "pix",
+        "enabled": true,
+        "holder": "Nome do titular",
+        "key_type": "Aleatória",
+        "key": "COLE_A_CHAVE_PIX"
+      }
+    ],
+    "ticket": {
+      "channel_name": "compra-{quem-abriu}",
+      "category_id": "COLE_O_ID_DA_CATEGORIA",
+      "role_id": "COLE_O_ID_DO_CARGO",
+      "message": {
+        "format": "embed",
+        "title": "Compra #{id-do-ticket}",
+        "description": "{quem-abriu}, aguarde o atendimento.\n\n**Produto:** {produto}\n**Valor:** {valor}\n**Pagamento:** {pagamento}",
+        "footer": "{servidor} • {data-e-hora}",
+        "no_color": true,
+        "buttons": [
+          { "id": "atender", "label": "Atender", "style": "suc", "action": "atender", "enabled": true, "role_id": "COLE_O_ID_DO_CARGO" },
+          { "id": "pago", "label": "Pagamento confirmado", "style": "suc", "action": "pago", "enabled": true, "role_id": "COLE_O_ID_DO_CARGO" },
+          { "id": "fechar", "label": "Fechar Ticket", "style": "dan", "action": "fechar", "enabled": true }
+        ]
+      }
+    }
+  }
+}

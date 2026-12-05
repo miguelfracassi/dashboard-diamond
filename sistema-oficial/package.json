@@ -1,0 +1,9 @@
+{
+  "name": "diamond-sistema",
+  "version": "1.1.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}
