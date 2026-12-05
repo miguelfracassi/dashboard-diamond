@@ -1,0 +1,29 @@
+{
+  "bot": { "name": "Diamond Sistema", "presence": { "type": "playing", "text": "/ia para começar" } },
+  "modules": { "tickets": true, "moderacao": true, "boasvindas": true, "automacoes": true, "logs": true },
+  "welcome": {
+    "enabled": false,
+    "channel_id": "COLE_O_ID_DO_CANAL",
+    "message": { "format": "v2", "title": "Bem-vindo(a)!", "description": "Olá {user}, você é o membro nº {members} de {server}.", "no_color": true }
+  },
+  "attendance": {
+    "panel": { "format": "v2", "title": "Central de Atendimento", "description": "Selecione uma categoria para abrir um ticket.", "no_color": true },
+    "select": {
+      "placeholder": "Selecione uma categoria…",
+      "categories": [
+        { "id": "suporte", "emoji": "", "name": "Suporte", "description": "Dúvidas gerais",
+          "category_id": "COLE_O_ID_DA_CATEGORIA", "role_id": "COLE_O_ID_DO_CARGO", "channel_name": "suporte-{quem-abriu}" }
+      ]
+    },
+    "ticket": {
+      "message": { "format": "v2", "title": "Ticket #{id-do-ticket}", "description": "{quem-abriu}, descreva sua solicitação.\n\n**Categoria:** {categoria}\n**Motivo:** {motivo}\n**Atendente:** {atendente-que-atendeu}", "no_color": true },
+      "buttons": [
+        { "id": "b1", "label": "Atender", "style": "suc", "enabled": true, "action": "atender", "role_id": "COLE_O_ID_DO_CARGO" },
+        { "id": "b2", "label": "Fechar Ticket", "style": "dan", "enabled": true, "action": "fechar", "role_id": "" }
+      ],
+      "done_label": "Atendido por: {atendente}",
+      "error_508": "Você não tem permissão para usar este botão. (Erro 508)"
+    }
+  },
+  "shop": { "panel": {}, "categories": [], "products": [], "payments": [], "ticket": {} }
+}
